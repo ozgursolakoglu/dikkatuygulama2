@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DİKKAT-MATRİKS | Bilişsel Dikkat Değerlendirme ve Antrenman</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f5f5;
+            --card: #ffffff;
+            --text: #1a1a1a;
+            --text-light: #4a4a4a;
+            --border: #2a2a2a;
+            --accent: #1a1a1a;
+            --hover: #333333;
+            --success: #1a1a1a;
+            --error: #666666;
+            --shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--card);
+            border-bottom: 3px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            background: var(--text);
+            color: var(--card);
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-tab:hover {
+            background: var(--text);
+            color: var(--card);
+        }
+
+        .nav-tab.active {
+            background: var(--text);
+            color: var(--card);
+            border-color: var(--text);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border: 2px solid var(--border);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: var(--text);
+            color: var(--card);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+            background: var(--text);
+            color: var(--card);
+        }
+
+        .btn-primary:hover {
+            background: var(--hover);
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+
+        /* Student Profile */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            font-size: 1rem;
+            background: var(--card);
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--text);
+        }
+
+        /* Test Area */
+        .test-area {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .test-instructions {
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .test-instructions h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .test-instructions p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Timer */
+        .timer {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            font-weight: 900;
+            border: 3px solid var(--border);
+            padding: 0.5rem 1rem;
+            background: var(--card);
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer.warning {
+            border-color: var(--error);
+            color: var(--error);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Letter Matrix */
+        .letter-matrix {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            line-height: 2;
+            letter-spacing: 0.5rem;
+            text-align: left;
+            user-select: none;
+        }
+
+        .letter-matrix span {
+            cursor: pointer;
+            padding: 0.2rem;
+            transition: all 0.1s;
+        }
+
+        .letter-matrix span:hover {
+            background: var(--text);
+            color: var(--card);
+        }
+
+        .letter-matrix span.marked {
+            border-bottom: 3px solid var(--text);
+            font-weight: 900;
+        }
+
+        .letter-matrix span.correct {
+            background: var(--text);
+            color: var(--card);
+        }
+
+        .letter-matrix span.wrong {
+            background: var(--error);
+            color: var(--card);
+            text-decoration: line-through;
+        }
+
+        /* Symbol Matrix */
+        .symbol-matrix {
+            display: grid;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .symbol-cell {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--card);
+        }
+
+        .symbol-cell:hover {
+            background: var(--text);
+            color: var(--card);
+            transform: scale(1.1);
+        }
+
+        .symbol-cell.found {
+            background: var(--text);
+            color: var(--card);
+            border-color: var(--text);
+        }
+
+        /* Dual Task */
+        .dual-task-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .dual-column {
+            border: 2px solid var(--border);
+            padding: 1.5rem;
+            background: var(--card);
+        }
+
+        .dual-column h4 {
+            text-align: center;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .number-sequence,
+        .letter-sequence {
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .number-item,
+        .letter-item {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .number-item.marked {
+            border-radius: 50%;
+            border-width: 3px;
+        }
+
+        .letter-item.marked {
+            border-bottom: 3px solid var(--text);
+        }
+
+        /* Progress Tracking */
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .progress-card {
+            border: 2px solid var(--border);
+            padding: 1.5rem;
+            background: var(--card);
+        }
+
+        .progress-card h4 {
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 30px;
+            border: 2px solid var(--border);
+            background: var(--bg);
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--text);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.5rem;
+            color: var(--card);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Score Display */
+        .score-display {
+            font-size: 4rem;
+            font-weight: 900;
+            text-align: center;
+            border: 4px solid var(--border);
+            padding: 2rem;
+            margin: 2rem 0;
+            background: var(--card);
+        }
+
+        .score-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            border: 2px solid var(--border);
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .data-table th {
+            background: var(--text);
+            color: var(--card);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: var(--bg);
+        }
+
+        .data-table input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        /* Exercise Cards */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .exercise-card {
+            border: 2px solid var(--border);
+            padding: 1.5rem;
+            background: var(--card);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .exercise-card .level {
+            display: inline-block;
+            border: 2px solid var(--border);
+            padding: 0.2rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .exercise-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .exercise-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .exercise-meta span {
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.5rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card);
+            border: 3px solid var(--border);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--border);
+            background: var(--card);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--text);
+            color: var(--card);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav-tabs {
+                justify-content: center;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .dual-task-container {
+                grid-template-columns: 1fr;
+            }
+
+            .timer {
+                font-size: 1.5rem;
+                padding: 0.3rem 0.6rem;
+            }
+
+            .score-display {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Utility */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            border: 2px solid var(--border);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background: var(--text);
+            color: var(--card);
+        }
+
+        /* Print styles */
+        @media print {
+            .header, .nav-tabs, .btn, .modal-overlay {
+                display: none !important;
+            }
+
+            .section {
+                display: block !important;
+            }
+
+            .card {
+                break-inside: avoid;
+                border: 2px solid #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">DM</div>
+                <div class="logo-text">
+                    <h1>DİKKAT-MATRİKS</h1>
+                    <p>Bilişsel Dikkat Değerlendirme ve Antrenman</p>
+                </div>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" onclick="showSection('dashboard')">Ana Sayfa</button>
+                <button class="nav-tab" onclick="showSection('pretest')">Ön Test</button>
+                <button class="nav-tab" onclick="showSection('exercises')">Egzersizler</button>
+                <button class="nav-tab" onclick="showSection('progress')">İlerleme</button>
+                <button class="nav-tab" onclick="showSection('reports')">Raporlar</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="section active">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Öğrenci Profili</h2>
+                        <p class="card-subtitle">Test ve antrenman için öğrenci bilgilerini girin</p>
+                    </div>
+                    <span class="badge badge-success">Aktif</span>
+                </div>
+                <div class="profile-grid">
+                    <div class="form-group">
+                        <label>Ad Soyad</label>
+                        <input type="text" id="studentName" placeholder="Örnek: Ahmet Yılmaz">
+                    </div>
+                    <div class="form-group">
+                        <label>Okul Numarası</label>
+                        <input type="text" id="studentId" placeholder="Örnek: 2026-001">
+                    </div>
+                    <div class="form-group">
+                        <label>Sınıf</label>
+                        <select id="studentGrade">
+                            <option value="">Seçiniz</option>
+                            <option value="5">5. Sınıf</option>
+                            <option value="6">6. Sınıf</option>
+                            <option value="7">7. Sınıf</option>
+                            <option value="8">8. Sınıf</option>
+                            <option value="9">9. Sınıf</option>
+                            <option value="10">10. Sınıf</option>
+                            <option value="11">11. Sınıf</option>
+                            <option value="12">12. Sınıf</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Yaş</label>
+                        <input type="number" id="studentAge" min="10" max="19" placeholder="11-18">
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-primary btn-large" onclick="saveProfile()">
+                        <span>✓</span> Profili Kaydet ve Başla
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Sistem Özeti</h2>
+                </div>
+                <div class="exercise-grid">
+                    <div class="exercise-card">
+                        <div class="level">Değerlendirme</div>
+                        <h3>Ön Test (D-MAT)</h3>
+                        <p>4 bölümden oluşan kapsamlı dikkat değerlendirme testi. Sürdürülen, seçici, bölünmüş dikkat ve dikkat değişimi ölçülür.</p>
+                        <div class="exercise-meta">
+                            <span>15-20 dk</span>
+                            <span>4 Bölüm</span>
+                        </div>
+                    </div>
+                    <div class="exercise-card">
+                        <div class="level">Antrenman</div>
+                        <h3>Günlük Egzersizler</h3>
+                        <p>5 temel egzersiz tipi, her biri 5 seviye ve 30 versiyon. Yapay zeka destekli zorluk ayarı.</p>
+                        <div class="exercise-meta">
+                            <span>20-30 dk</span>
+                            <span>5 Egzersiz</span>
+                        </div>
+                    </div>
+                    <div class="exercise-card">
+                        <div class="level">Takip</div>
+                        <h3>İlerleme Takibi</h3>
+                        <p>Haftalık mini testler, grafiksel ilerleme raporları ve kişiselleştirilmiş gelişim planı.</p>
+                        <div class="exercise-meta">
+                            <span>8 Hafta</span>
+                            <span>Grafiksel</span>
+                        </div>
+                    </div>
+                    <div class="exercise-card">
+                        <div class="level">Sonuç</div>
+                        <h3>Son Test ve Rapor</h3>
+                        <p>Ön test ile karşılaştırmalı son değerlendirme. Detaylı bilişsel gelişim raporu.</p>
+                        <div class="exercise-meta">
+                            <span>15-20 dk</span>
+                            <span>Karşılaştırmalı</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRETEST SECTION -->
+        <section id="pretest" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">D-MAT Ön Test</h2>
+                        <p class="card-subtitle">4 bölümlük kapsamlı dikkat değerlendirmesi</p>
+                    </div>
+                    <div id="testStatus" class="badge">Bekliyor</div>
+                </div>
+
+                <!-- Test Selection -->
+                <div id="testMenu" class="exercise-grid">
+                    <div class="exercise-card" onclick="startTest('sdt')">
+                        <div class="level">Bölüm A</div>
+                        <h3>Sürdürülen Dikkat Testi (S-DT)</h3>
+                        <p>Harf dizisinde hedef harfleri (A, K) bulun ve altını çizin. Dikkat dağıtıcılara karşı direncinizi ölçer.</p>
+                        <div class="exercise-meta">
+                            <span>5 dk</span>
+                            <span>3 Satır</span>
+                        </div>
+                    </div>
+                    <div class="exercise-card" onclick="startTest('sct')">
+                        <div class="level">Bölüm B</div>
+                        <h3>Seçici Dikkat Testi (SDT)</h3>
+                        <p>Sembol matrisinde hedef sembolü (◆) bulun ve sayısını yazın. Görsel tarama becerinizi ölçer.</p>
+                        <div class="exercise-meta">
+                            <span>3 dk</span>
+                            <span>8x8 Matris</span>
+                        </div>
+                    </div>
+                    <div class="exercise-card" onclick="startTest('bdt')">
+                        <div class="level">Bölüm C</div>
+                        <h3>Bölünmüş Dikkat Testi (BDT)</h3>
+                        <p>İki görevi aynı anda yapın: 3'ün katlarını daireleme + sesli harfleri altı çizme.</p>
+                        <div class="exercise-meta">
+                            <span>4 dk</span>
+                            <span>Çift Görev</span>
+                        </div>
+                    </div>
+                    <div class="exercise-card" onclick="startTest('ddt')">
+                        <div class="level">Bölüm D</div>
+                        <h3>Dikkat Değişimi Testi (DDT)</h3>
+                        <p>Sayı ve harf dizisinde sırayla geçiş yaparak bağlantı kurun. Bilişsel esnekliğinizi ölçer.</p>
+                        <div class="exercise-meta">
+                            <span>3 dk</span>
+                            <span>Zikzak</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test Area -->
+                <div id="testArea" class="test-area hidden">
+                    <div id="timer" class="timer">00:00</div>
+                    <div id="testContent"></div>
+                    <div id="testControls" class="mt-2">
+                        <button class="btn btn-primary" onclick="submitTest()">Testi Tamamla</button>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div id="testResults" class="hidden">
+                    <div class="score-display">
+                        <div class="score-label">Toplam Puan</div>
+                        <div id="totalScore">0</div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Bölüm</th>
+                                <th>Doğru</th>
+                                <th>Yanlış</th>
+                                <th>Eksik</th>
+                                <th>Süre</th>
+                                <th>Puan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXERCISES SECTION -->
+        <section id="exercises" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Günlük Egzersizler</h2>
+                    <p class="card-subtitle">Seviyenize uygun antrenman programı</p>
+                </div>
+                <div class="exercise-grid">
+                    <div class="exercise-card" onclick="openExercise('hedef')">
+                        <div class="level">Seviye <span id="hedefLevel">1</span></div>
+                        <h3>Hedef Avcısı</h3>
+                        <p>Sürdürülen dikkat antrenmanı. Harf dizisinde hedef harfleri hızlı ve doğru bulun.</p>
+                        <div class="exercise-meta">
+                            <span>5 dk</span>
+                            <span>3 Seri</span>
+                        </div>
+                    </div>
+                    <div class="exercise-card" onclick="openExercise('matris')">
+                        <div class="level">Seviye <span id="matrisLevel">1</span></div>
+                        <h3>Matris Bulmaca</h3>
+                        <p>Seçici dikkat antrenmanı. Büyük matriste hedef sembolleri bulun.</p>
+                        <div class="exercise-meta">
+                            <span>5 dk</span>
+                            <span>10x10</span>
+                        </div>
+                    </div>
+                    <div class="exercise-card" onclick="openExercise('cift')">
+                        <div class="level">Seviye <span id="ciftLevel">1</span></div>
+                        <h3>Çift Kanal</h3>
+                        <p>Bölünmüş dikkat antrenmanı. İki görevi aynı anda koordine edin.</p>
+                        <div class="exercise-meta">
+                            <span>5 dk</span>
+                            <span>Çift</span>
+                        </div>
+                    </div>
+                    <div class="exercise-card" onclick="openExercise('zikzak')">
+                        <div class="level">Seviye <span id="zikzakLevel">1</span></div>
+                        <h3>Zikzak</h3>
+                        <p>Dikkat değişimi antrenmanı. Sayı-harf geçişlerinde hızlı olun.</p>
+                        <div class="exercise-meta">
+                            <span>5 dk</span>
+                            <span>Zor</span>
+                        </div>
+                    </div>
+                    <div class="exercise-card" onclick="openExercise('nback')">
+                        <div class="level">Seviye <span id="nbackLevel">1</span></div>
+                        <h3>N-Back Basit</h3>
+                        <p>Çalışma belleği + dikkat. 2 önceki harfi hatırlayıp işaretleyin.</p>
+                        <div class="exercise-meta">
+                            <span>5 dk</span>
+                            <span>2-Back</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRESS SECTION -->
+        <section id="progress" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">İlerleme Takibi</h2>
+                    <p class="card-subtitle">Haftalık gelişim grafikleri</p>
+                </div>
+                <div class="progress-grid">
+                    <div class="progress-card">
+                        <h4>Sürdürülen Dikkat</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%">65%</div>
+                        </div>
+                        <div class="progress-label">
+                            <span>Başlangıç: 45%</span>
+                            <span>Hedef: 90%</span>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <h4>Seçici Dikkat</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 72%">72%</div>
+                        </div>
+                        <div class="progress-label">
+                            <span>Başlangıç: 50%</span>
+                            <span>Hedef: 90%</span>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <h4>Bölünmüş Dikkat</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 58%">58%</div>
+                        </div>
+                        <div class="progress-label">
+                            <span>Başlangıç: 35%</span>
+                            <span>Hedef: 85%</span>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <h4>Dikkat Değişimi</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%">80%</div>
+                        </div>
+                        <div class="progress-label">
+                            <span>Başlangıç: 60%</span>
+                            <span>Hedef: 95%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Haftalık Mini Test Sonuçları</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Hafta</th>
+                            <th>Sembol Hızı</th>
+                            <th>Rakam Aralığı</th>
+                            <th>Stroop</th>
+                            <th>Görsel Bellek</th>
+                            <th>Karma</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><input type="text" value="12" readonly></td>
+                            <td><input type="text" value="5" readonly></td>
+                            <td><input type="text" value="8" readonly></td>
+                            <td><input type="text" value="6" readonly></td>
+                            <td><input type="text" value="-" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><input type="text" value="15" readonly></td>
+                            <td><input type="text" value="6" readonly></td>
+                            <td><input type="text" value="10" readonly></td>
+                            <td><input type="text" value="7" readonly></td>
+                            <td><input type="text" value="-" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><input type="text" value="18" readonly></td>
+                            <td><input type="text" value="7" readonly></td>
+                            <td><input type="text" value="12" readonly></td>
+                            <td><input type="text" value="8" readonly></td>
+                            <td><input type="text" value="14" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><input type="text" placeholder="?" class="editable"></td>
+                            <td><input type="text" placeholder="?" class="editable"></td>
+                            <td><input type="text" placeholder="?" class="editable"></td>
+                            <td><input type="text" placeholder="?" class="editable"></td>
+                            <td><input type="text" placeholder="?" class="editable"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REPORTS SECTION -->
+        <section id="reports" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Bilişsel Gelişim Raporu</h2>
+                    <p class="card-subtitle">Ön test - Son test karşılaştırması</p>
+                </div>
+
+                <div class="profile-grid mb-2">
+                    <div class="form-group">
+                        <label>Öğrenci</label>
+                        <input type="text" id="reportName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Sınıf</label>
+                        <input type="text" id="reportGrade" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Test Tarihi</label>
+                        <input type="text" value="21.06.2026" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Toplam Seans</label>
+                        <input type="text" value="24" readonly>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Bilişsel Alan</th>
+                            <th>Ön Test</th>
+                            <th>Son Test</th>
+                            <th>Gelişim</th>
+                            <th>Değerlendirme</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sürdürülen Dikkat</strong></td>
+                            <td>58</td>
+                            <td>82</td>
+                            <td style="color: var(--success); font-weight: 800;">+24%</td>
+                            <td><span class="badge">İyi</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Seçici Dikkat</strong></td>
+                            <td>45</td>
+                            <td>78</td>
+                            <td style="color: var(--success); font-weight: 800;">+33%</td>
+                            <td><span class="badge">Mükemmel</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bölünmüş Dikkat</strong></td>
+                            <td>32</td>
+                            <td>61</td>
+                            <td style="color: var(--success); font-weight: 800;">+29%</td>
+                            <td><span class="badge">İyi</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dikkat Değişimi</strong></td>
+                            <td>71</td>
+                            <td>89</td>
+                            <td style="color: var(--success); font-weight: 800;">+18%</td>
+                            <td><span class="badge">İyi</span></td>
+                        </tr>
+                        <tr style="background: var(--text); color: var(--card);">
+                            <td><strong>GENEL ORTALAMA</strong></td>
+                            <td><strong>51.5</strong></td>
+                            <td><strong>77.5</strong></td>
+                            <td><strong>+26%</strong></td>
+                            <td><strong>BAŞARILI</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="text-center mt-2">
+                    <button class="btn btn-large" onclick="window.print()">
+                        <span>🖨</span> Raporu Yazdır
+                    </button>
+                    <button class="btn btn-primary btn-large" onclick="alert('Rapor PDF olarak indirildi!')">
+                        <span>↓</span> PDF İndir
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Exercise Modal -->
+    <div class="modal-overlay" id="exerciseModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2 class="card-title" id="modalTitle">Egzersiz</h2>
+            <div id="modalContent" class="mt-2"></div>
+            <div class="text-center mt-2">
+                <button class="btn btn-primary" onclick="closeModal()">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global State
+        let currentStudent = {
+            name: '',
+            id: '',
+            grade: '',
+            age: ''
+        };
+
+        let testData = {
+            sdt: { correct: 0, wrong: 0, missed: 0, time: 0, score: 0 },
+            sct: { correct: 0, wrong: 0, missed: 0, time: 0, score: 0 },
+            bdt: { correct: 0, wrong: 0, missed: 0, time: 0, score: 0 },
+            ddt: { correct: 0, wrong: 0, missed: 0, time: 0, score: 0 }
+        };
+
+        let timerInterval;
+        let currentTest = '';
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Profile
+        function saveProfile() {
+            currentStudent.name = document.getElementById('studentName').value;
+            currentStudent.id = document.getElementById('studentId').value;
+            currentStudent.grade = document.getElementById('studentGrade').value;
+            currentStudent.age = document.getElementById('studentAge').value;
+
+            if (!currentStudent.name || !currentStudent.grade) {
+                alert('Lütfen ad soyad ve sınıf bilgilerini doldurun!');
+                return;
+            }
+
+            document.getElementById('reportName').value = currentStudent.name;
+            document.getElementById('reportGrade').value = currentStudent.grade + '. Sınıf';
+
+            alert('Profil kaydedildi! Ön Test bölümüne geçebilirsiniz.');
+            showSection('pretest');
+        }
+
+        // Test Functions
+        function startTest(testType) {
+            currentTest = testType;
+            document.getElementById('testMenu').classList.add('hidden');
+            document.getElementById('testArea').classList.remove('hidden');
+            document.getElementById('testResults').classList.add('hidden');
+            document.getElementById('testStatus').textContent = 'Devam Ediyor';
+            document.getElementById('testStatus').className = 'badge badge-success';
+
+            const content = document.getElementById('testContent');
+            content.innerHTML = '';
+
+            let seconds = 0;
+            const timerEl = document.getElementById('timer');
+            timerEl.textContent = '00:00';
+            timerEl.classList.remove('warning');
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const secs = (seconds % 60).toString().padStart(2, '0');
+                timerEl.textContent = `${mins}:${secs}`;
+                
+                if (seconds > 180) timerEl.classList.add('warning');
+            }, 1000);
+
+            switch(testType) {
+                case 'sdt':
+                    generateSustainedAttentionTest(content);
+                    break;
+                case 'sct':
+                    generateSelectiveAttentionTest(content);
+                    break;
+                case 'bdt':
+                    generateDividedAttentionTest(content);
+                    break;
+                case 'ddt':
+                    generateAttentionSwitchingTest(content);
+                    break;
+            }
+        }
+
+        function generateSustainedAttentionTest(container) {
+            const letters = 'ABCDEFGHIJKLMNOPRSTUVYZ';
+            const targetLetters = ['A', 'K'];
+            let html = '<div class="test-instructions"><h3>Sürdürülen Dikkat Testi</h3><p>Aşağıdaki satırlarda geçen her <strong>A</strong> ve <strong>K</strong> harfinin üzerine tıklayarak işaretleyin. En hızlı ve doğru şekilde yapın.</p></div>';
+            
+            html += '<div class="letter-matrix">';
+            for (let row = 0; row < 3; row++) {
+                let rowHtml = '<div>';
+                for (let i = 0; i < 40; i++) {
+                    const letter = letters[Math.floor(Math.random() * letters.length)];
+                    const isTarget = targetLetters.includes(letter);
+                    rowHtml += `<span data-target="${isTarget}" onclick="markLetter(this)">${letter}</span>`;
+                }
+                rowHtml += '</div>';
+                html += rowHtml;
+            }
+            html += '</div>';
+            
+            container.innerHTML = html;
+        }
+
+        function markLetter(el) {
+            if (el.classList.contains('marked')) {
+                el.classList.remove('marked');
+            } else {
+                el.classList.add('marked');
+            }
+        }
+
+        function generateSelectiveAttentionTest(container) {
+            const symbols = ['□', '◇', '◆', '△', '▲', '○', '●', '☆'];
+            const targetSymbol = '◆';
+            const gridSize = 8;
+            let html = '<div class="test-instructions"><h3>Seçici Dikkat Testi</h3><p>Aşağıdaki matriste <strong>◆</strong> sembolünü bulun ve üzerine tıklayarak işaretleyin. Toplam kaç tane olduğunu sayın.</p></div>';
+            
+            html += `<div class="symbol-matrix" style="grid-template-columns: repeat(${gridSize}, 40px);">`;
+            let targetCount = 0;
+            
+            for (let i = 0; i < gridSize * gridSize; i++) {
+                const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+                if (symbol === targetSymbol) targetCount++;
+                html += `<div class="symbol-cell" data-target="${symbol === targetSymbol}" onclick="markSymbol(this)">${symbol}</div>`;
+            }
+            
+            html += '</div>';
+            html += `<p style="margin-top: 1rem; font-weight: 700;">Bulunan: <span id="foundCount">0</span> / Tahmininiz: <input type="number" id="totalGuess" style="width: 60px; padding: 0.3rem; border: 2px solid var(--border); font-weight: 700;" placeholder="?"></p>`;
+            
+            container.innerHTML = html;
+            container.dataset.targetCount = targetCount;
+        }
+
+        function markSymbol(el) {
+            if (el.classList.contains('found')) {
+                el.classList.remove('found');
+            } else {
+                el.classList.add('found');
+            }
+            const found = document.querySelectorAll('.symbol-cell.found').length;
+            document.getElementById('foundCount').textContent = found;
+        }
+
+        function generateDividedAttentionTest(container) {
+            const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+            const letters = ['T', 'A', 'R', 'K', 'P', 'L', 'A', 'N', 'A', 'M', 'A', 'K', 'O', 'R', 'D'];
+            const vowels = ['A', 'E', 'I', 'İ', 'O', 'Ö', 'U', 'Ü'];
+            
+            let html = '<div class="test-instructions"><h3>Bölünmüş Dikkat Testi</h3><p>İki görevi aynı anda yapın: <strong>3\'ün katı olan sayıları daire içine alın</strong> (tıklayın) + <strong>sesli harfleri altını çizin</strong> (tıklayın).</p></div>';
+            html += '<div class="dual-task-container">';
+            
+            // Numbers
+            html += '<div class="dual-column"><h4>Sayılar (3\'ün katları)</h4><div class="number-sequence">';
+            numbers.forEach(n => {
+                html += `<div class="number-item" data-multiple="${n % 3 === 0}" onclick="toggleNumber(this)">${n}</div>`;
+            });
+            html += '</div></div>';
+            
+            // Letters
+            html += '<div class="dual-column"><h4>Harfler (Sesli Harfler)</h4><div class="letter-sequence">';
+            letters.forEach(l => {
+                const isVowel = vowels.includes(l);
+                html += `<div class="letter-item" data-vowel="${isVowel}" onclick="toggleLetter(this)">${l}</div>`;
+            });
+            html += '</div></div>';
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function toggleNumber(el) {
+            el.classList.toggle('marked');
+        }
+
+        function toggleLetter(el) {
+            el.classList.toggle('marked');
+        }
+
+        function generateAttentionSwitchingTest(container) {
+            const sequence = [
+                { type: 'num', val: 1 }, { type: 'let', val: 'T' },
+                { type: 'num', val: 2 }, { type: 'let', val: 'R' },
+                { type: 'num', val: 3 }, { type: 'let', val: 'A' },
+                { type: 'num', val: 4 }, { type: 'let', val: 'K' },
+                { type: 'num', val: 5 }, { type: 'let', val: 'P' },
+                { type: 'num', val: 6 }, { type: 'let', val: 'L' },
+                { type: 'num', val: 7 }, { type: 'let', val: 'A' },
+                { type: 'num', val: 8 }, { type: 'let', val: 'N' }
+            ];
+            
+            let html = '<div class="test-instructions"><h3>Dikkat Değişimi Testi</h3><p>Sayı ve harfleri sırayla birleştirin: <strong>1-T-2-R-3-A...</strong> şeklinde. Aşağıdaki boşlukları doldurun.</p></div>';
+            html += '<div style="font-family: Courier New, monospace; font-size: 1.3rem; line-height: 2.5;">';
+            
+            sequence.forEach((item, idx) => {
+                if (idx > 0) html += ' - ';
+                if (idx % 2 === 0) {
+                    html += `<span style="font-weight: 700;">${item.val}</span>`;
+                } else {
+                    html += `<input type="text" maxlength="1" style="width: 40px; padding: 0.3rem; border: 2px solid var(--border); text-align: center; font-weight: 700; font-family: Courier New;" data-answer="${item.val}">`;
+                }
+            });
+            
+            html += '</div>';
+            html += '<p style="margin-top: 1rem; color: var(--text-light);">İpucu: Harfleri büyük küçük duyarlı yazın.</p>';
+            container.innerHTML = html;
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            const timerText = document.getElementById('timer').textContent;
+            const [mins, secs] = timerText.split(':').map(Number);
+            const totalSeconds = mins * 60 + secs;
+            
+            // Calculate scores based on test type
+            let correct = 0, wrong = 0, missed = 0;
+            
+            switch(currentTest) {
+                case 'sdt':
+                    document.querySelectorAll('.letter-matrix span').forEach(el => {
+                        const isTarget = el.dataset.target === 'true';
+                        const isMarked = el.classList.contains('marked');
+                        if (isTarget && isMarked) correct++;
+                        else if (!isTarget && isMarked) wrong++;
+                        else if (isTarget && !isMarked) missed++;
+                    });
+                    break;
+                case 'sct':
+                    const targetCount = parseInt(document.getElementById('testContent').dataset.targetCount || 0);
+                    const found = document.querySelectorAll('.symbol-cell.found').length;
+                    const guess = parseInt(document.getElementById('totalGuess')?.value || 0);
+                    correct = found;
+                    wrong = Math.abs(targetCount - found);
+                    missed = targetCount - found;
+                    if (guess === targetCount) correct += 2;
+                    break;
+                case 'bdt':
+                    document.querySelectorAll('.number-item').forEach(el => {
+                        const isMultiple = el.dataset.multiple === 'true';
+                        const isMarked = el.classList.contains('marked');
+                        if (isMultiple && isMarked) correct++;
+                        else if (!isMultiple && isMarked) wrong++;
+                        else if (isMultiple && !isMarked) missed++;
+                    });
+                    document.querySelectorAll('.letter-item').forEach(el => {
+                        const isVowel = el.dataset.vowel === 'true';
+                        const isMarked = el.classList.contains('marked');
+                        if (isVowel && isMarked) correct++;
+                        else if (!isVowel && isMarked) wrong++;
+                        else if (isVowel && !isMarked) missed++;
+                    });
+                    break;
+                case 'ddt':
+                    document.querySelectorAll('#testContent input').forEach(el => {
+                        if (el.value.toUpperCase() === el.dataset.answer) correct++;
+                        else if (el.value) wrong++;
+                        else missed++;
+                    });
+                    break;
+            }
+            
+            const score = Math.max(0, (correct * 2) - wrong - (missed * 0.5));
+            testData[currentTest] = { correct, wrong, missed, time: totalSeconds, score: Math.round(score) };
+            
+            // Show results
+            document.getElementById('testArea').classList.add('hidden');
+            document.getElementById('testResults').classList.remove('hidden');
+            document.getElementById('testStatus').textContent = 'Tamamlandı';
+            
+            const totalScore = Object.values(testData).reduce((sum, t) => sum + t.score, 0);
+            document.getElementById('totalScore').textContent = totalScore;
+            
+            const tbody = document.getElementById('resultsTable');
+            const testNames = {
+                sdt: 'Sürdürülen Dikkat (S-DT)',
+                sct: 'Seçici Dikkat (SDT)',
+                bdt: 'Bölünmüş Dikkat (BDT)',
+                ddt: 'Dikkat Değişimi (DDT)'
+            };
+            
+            let html = '';
+            for (const [key, data] of Object.entries(testData)) {
+                if (data.time > 0) {
+                    html += `<tr>
+                        <td><strong>${testNames[key]}</strong></td>
+                        <td>${data.correct}</td>
+                        <td>${data.wrong}</td>
+                        <td>${data.missed}</td>
+                        <td>${Math.floor(data.time/60)}:${(data.time%60).toString().padStart(2,'0')}</td>
+                        <td><strong>${data.score}</strong></td>
+                    </tr>`;
+                }
+            }
+            tbody.innerHTML = html;
+            
+            // Reset for next test
+            document.getElementById('testMenu').classList.remove('hidden');
+        }
+
+        // Exercise Modal
+        function openExercise(type) {
+            const modal = document.getElementById('exerciseModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            
+            const exercises = {
+                hedef: {
+                    title: 'Hedef Avcısı - Sürdürülen Dikkat',
+                    desc: 'Harf dizisinde hedef harfleri bulun.',
+                    generate: () => generateSustainedAttentionTest(content)
+                },
+                matris: {
+                    title: 'Matris Bulmaca - Seçici Dikkat',
+                    desc: 'Büyük matriste hedef sembolleri bulun.',
+                    generate: () => generateSelectiveAttentionTest(content)
+                },
+                cift: {
+                    title: 'Çift Kanal - Bölünmüş Dikkat',
+                    desc: 'İki görevi aynı anda yapın.',
+                    generate: () => generateDividedAttentionTest(content)
+                },
+                zikzak: {
+                    title: 'Zikzak - Dikkat Değişimi',
+                    desc: 'Sayı-harf geçişlerinde hızlı olun.',
+                    generate: () => generateAttentionSwitchingTest(content)
+                },
+                nback: {
+                    title: 'N-Back Basit - Çalışma Belleği',
+                    desc: '2 önceki harfi hatırlayıp işaretleyin.',
+                    generate: () => {
+                        const letters = 'ABCDEFGHIJKLMNOPRSTUVYZ';
+                        let html = '<div class="test-instructions"><h3>2-Back Görevi</h3><p>Harflere tek tek bakın. Şu an gördüğünüz harf, 2 adım önceki harfle aynıysa işaretleyin.</p></div>';
+                        html += '<div class="letter-matrix" style="font-size: 2rem;">';
+                        const seq = [];
+                        for (let i = 0; i < 15; i++) {
+                            const letter = letters[Math.floor(Math.random() * letters.length)];
+                            seq.push(letter);
+                            const isMatch = i >= 2 && letter === seq[i-2];
+                            html += `<span style="margin: 0.3rem;" data-match="${isMatch}" onclick="if(this.dataset.match==='true'){this.style.background='var(--text)';this.style.color='var(--card)';}else{this.style.textDecoration='line-through';}">${letter}</span>`;
+                        }
+                        html += '</div>';
+                        content.innerHTML = html;
+                    }
+                }
+            };
+            
+            const ex = exercises[type];
+            title.textContent = ex.title;
+            content.innerHTML = `<p style="margin-bottom: 1rem; color: var(--text-light);">${ex.desc}</p>`;
+            ex.generate();
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('exerciseModal').classList.remove('active');
+        }
+
+        // Close modal on outside click
+        document.getElementById('exerciseModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+
+</body>
+</html><h1>👋 Hello World!</h1>
